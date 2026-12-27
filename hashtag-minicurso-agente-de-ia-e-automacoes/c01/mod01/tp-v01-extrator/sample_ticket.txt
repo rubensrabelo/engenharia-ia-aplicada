@@ -1,0 +1,5 @@
+From: carlos.mendes@empresa.com.br
+Subject: URGENTE - Falha no faturamento da fatura #9942
+
+Olá equipe, desde ontem às 14h nosso sistema não consegue gerar os boletos do lote de novembro. 
+O erro retornado é HTTP 502 no endpoint /v2/invoices. Precisamos disso resolvido hoje antes do fechamento bancário.
