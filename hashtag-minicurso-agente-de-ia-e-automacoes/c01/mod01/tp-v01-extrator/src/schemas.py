@@ -1,7 +1,7 @@
 """Modelos Pydantic estritos e Enums do domínio."""
 
 from enum import Enum
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
 class TicketCategory(str, Enum):
@@ -28,7 +28,7 @@ class TicketExtractionSchema(BaseModel):
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    sender: str = Field(
+    sender: EmailStr = Field(
         ...,
         min_length=3,
         description="Nome ou e-mail do remetente do chamado.",

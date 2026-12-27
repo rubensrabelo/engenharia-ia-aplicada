@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 from pydantic import ValidationError
 
 from src.extractor import extract_ticket
+from src.validator import RawTicketInput
 
 
 class ExitCode(IntEnum):
@@ -80,7 +81,11 @@ def run(
         raise typer.Exit(code=ExitCode.INPUT_ERROR)
 
     try:
-        extracted, telemetry = extract_ticket(raw_text)
+        # 1. Barreira determinística na entrada (custo zero de tokens e latência)
+        validated_input = RawTicketInput(raw_text=raw_text)
+
+        # 2. Chamada ao LLM + validação estrita de saída
+        extracted, telemetry = extract_ticket(validated_input.raw_text)
 
         # Imprime o JSON validado no stdout
         typer.echo(extracted.model_dump_json(indent=2))
